@@ -1,4 +1,4 @@
-"""Convert a local official ListenBrainz .listens JSONL file into CSV.
+﻿"""Convert a local official ListenBrainz .listens JSONL file into CSV.
 
 This reads only listening metadata; no audio. Real usernames are replaced by
 local row IDs. Use a recent authorized open-data dump; do not publish raw dumps.
@@ -31,7 +31,7 @@ def convert(source, out, limit):
                 user = listen.get('user_id') or listen.get('user_name')
                 title = metadata.get('track_name')
                 artist = metadata.get('artist_name')
-                timestamp = int(listen['listened_at'])
+                timestamp = int(listen.get('listened_at', listen.get('timestamp')))
                 if not user or not title or not artist:
                     raise ValueError('missing fields')
                 extra = metadata.get('additional_info') or {}
@@ -67,3 +67,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
